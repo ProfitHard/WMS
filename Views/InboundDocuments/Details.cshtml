@@ -1,0 +1,83 @@
+﻿@model WMS.Models.InboundDocument
+
+@{
+    ViewData["Title"] = "Подробности";
+}
+
+<h1>Подробности</h1>
+
+<div>
+    <h4>Входящий документ</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DocumentNumber)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DocumentNumber)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DocumentDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DocumentDate)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <h4>Ресурсы</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ресурс</th>
+                <th>Единица измерения</th>
+                <th>Количество</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.InboundResources != null)
+            {
+                @foreach (var item in Model.InboundResources)
+                {
+                    <tr>
+                        <td>@item.Resource?.Name</td>
+                        <td>@item.UnitOfMeasure?.Name</td>
+                        <td>@item.Quantity</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <form asp-action="AddResource" method="post">
+        <input type="hidden" name="inboundDocumentId" value="@Model.Id" />
+        <div class="form-group">
+            <label class="control-label">Resource</label>
+            <select name="resourceId" class="form-control" asp-items="@(ViewBag.Resources as SelectList)">
+                <option value="0">-- Select Resource --</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="control-label">Unit of Measure</label>
+            <select name="unitOfMeasureId" class="form-control" asp-items="@(ViewBag.UnitsOfMeasure as SelectList)">
+                <option value="0">-- Select Unit of Measure --</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="control-label">Quantity</label>
+            <input type="number" name="quantity" class="form-control" />
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Add Resource" class="btn btn-primary" />
+        </div>
+    </form>
+</div>
+
+<div>
+    <a asp-action="EditDocument" asp-route-id="@Model.Id">Редактировать</a>
+    <a asp-action="Index">Вернуться назад</a> |
+    <a asp-action="Warehouse">Посмотреть склад</a>
+</div>

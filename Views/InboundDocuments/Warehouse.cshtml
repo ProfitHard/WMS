@@ -1,0 +1,29 @@
+﻿@model IEnumerable<WMS.ViewModels.InboundResourceViewModel>
+
+@{
+    ViewData["Title"] = "Склад - поступление ресурсов";
+}
+
+<h1>Склад - поступление ресурсов</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ресурс</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+            <th>Номер/название документа</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ResourceName</td>
+                <td>@item.UnitOfMeasureName</td>
+                <td>@item.Quantity</td>
+                <td>@item.DocumentNumber</td>
+            </tr>
+        }
+    </tbody>
+</table>

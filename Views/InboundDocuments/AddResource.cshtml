@@ -1,0 +1,50 @@
+﻿@model WMS.Models.InboundResource
+
+@{
+    ViewData["Title"] = "Добавить ресурс";
+}
+
+<h1>Добавить ресурс</h1>
+
+<h4>Входящий ресурс</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddResource">
+            <div asp-validation-summary="ModelOnly" class="text-danger">Добавить ресурс</div>
+
+            <div class="form-group">
+                <label asp-for="ResourceId" class="control-label">Ресурс</label>
+                <select asp-for="ResourceId" class="form-control" asp-items="ViewBag.Resources"></select>
+                <span asp-validation-for="ResourceId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="UnitOfMeasureId" class="control-label">Единица измерения</label>
+                <select asp-for="UnitOfMeasureId" class="form-control" asp-items="ViewBag.UnitsOfMeasure"></select>
+                <span asp-validation-for="UnitOfMeasureId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Quantity" class="control-label">Количество</label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="hidden" asp-for="InboundDocumentId" value="@ViewBag.InboundDocumentId" />
+                <input type="submit" value="Добавить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Details" asp-route-id="@ViewBag.InboundDocumentId">Вернуться к деталям</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

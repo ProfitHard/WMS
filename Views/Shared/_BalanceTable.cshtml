@@ -1,0 +1,21 @@
+﻿@model IEnumerable<WMS.Models.Balance>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ресурс</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Resource?.Name</td>
+                <td>@item.UnitOfMeasure?.Name</td>
+                <td>@item.Quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>

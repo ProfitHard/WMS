@@ -1,0 +1,27 @@
+﻿@model IEnumerable<WMS.ViewModels.BalanceViewModel>
+
+@{
+    ViewData["Title"] = "Баланс";
+}
+
+<h1>Баланс на складе</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ресурс</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ResourceName</td>
+                <td>@item.UnitOfMeasureName</td>
+                <td>@item.Quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>
